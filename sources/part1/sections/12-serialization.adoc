@@ -242,6 +242,15 @@ This document does not require that, and does not depend on any specification
 of Protocol Buffers. Where the two differ, this document governs a model
 claimed to conform to it.
 
+NOTE: Two obligations on a consumer go beyond what a Protocol Buffers library
+enforces when reading. Such a library skips a field it does not recognize that
+uses wire type 3 or 4, where <<primitive-encodings>> requires the model to be
+rejected; and it reads a value of an `int32` field that lies outside the range
+of a 32-bit integer by keeping its 32 low-order bits, where
+<<signed-integers>> requires rejection. A consumer built on such a library,
+the reference implementation included, meets those two requirements only with
+checks of its own. Annex C records the divergence.
+
 NOTE: The restriction is substantial and is what makes the encoding short
 enough to state here. Groups are excluded; no field uses a zig-zag encoded or
 fixed-width integer type; and the schema uses seven scalar types in all.

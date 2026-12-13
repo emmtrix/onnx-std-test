@@ -101,6 +101,14 @@ form a standard cannot adopt.
   leaves it explicitly to the implementation.
 | Minor
 
+| <<serialization>> (decoding)
+| The reference implementation accepts two encodings this document requires a
+  consumer to reject: an unrecognized field with wire type 3 or 4, and an
+  `int32` value outside the 32-bit range, which it truncates. Either the
+  requirements are relaxed to what Protocol Buffers libraries do, or the
+  divergence stands.
+| Minor
+
 | <<annex-schema>>
 | The annex states which fields are mandatory at one IR version, being the one
   <<ir-version-specified>> names. The schema source carries no history of the
