@@ -17,12 +17,16 @@ exception to <<operator-set-evolution>>.
 An operator whose definition is not yet settled SHALL be published in a
 <<domain,domain>> of its own, and is a custom operator under the preceding subclause.
 
-NOTE: Upstream reached the same position. The serialized form of an operator
+NOTE: Upstream reached a similar position. The serialized form of an operator
 set carries a status of `EXPERIMENTAL` or `STABLE`, and an operator marked
-`STABLE` may not change; but experimental operators have not been accepted into
-the ONNX domains since release 1.5, and the operators that had been are
-withdrawn. The field remains in the format, and this document gives it no
-effect.
+`STABLE` may not change. Experimental operators have not been accepted into the
+default domain or `ai.onnx.ml` since release 1.5, and the operators that had
+been are withdrawn. Upstream does still publish operators outside those two
+domains, in preview domains: at release 1.23.0, `ai.onnx.preview` holds the
+experimental `FlexAttention`, and `ai.onnx.preview.training` holds `Adagrad`,
+`Adam`, `Gradient` and `Momentum`. <<onnx-part-2>> carries neither domain, so
+under this subclause their operators are custom operators. The field remains in
+the format, and this document gives it no effect.
 
 A producer SHOULD replace a withdrawn experimental operator with the operators
 that supersede it. <<onnx-part-2>> records the correspondence.
