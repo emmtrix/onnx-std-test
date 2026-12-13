@@ -14,14 +14,10 @@ edition of the referenced document (including any amendments) applies.
 
 * [[[ieee754,IEEE 754-2019]]], _IEEE Standard for Floating-Point Arithmetic_
 
-* [[[iso9899,ISO/IEC 9899]]], _Information technology --- Programming languages
-  --- C_
+* [[[iso9899,ISO/IEC 9899:1990]]], _Programming languages --- C_
 
 * [[[iso10646,ISO/IEC 10646]]], _Information technology --- Universal Coded
   Character Set (UCS)_
-
-* [[[rfc8259,IETF RFC 8259]]], _The JavaScript Object Notation (JSON) Data
-  Interchange Format_
 
 * [[[rfc2119,IETF RFC 2119]]], _Key words for use in RFCs to Indicate
   Requirement Levels_
