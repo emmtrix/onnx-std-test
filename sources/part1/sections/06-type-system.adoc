@@ -100,8 +100,10 @@ sign bit and no mantissa. It is used as the shared scale of a microscaling
 block format and SHALL NOT be used to represent a signed quantity.
 
 Conversion from a narrow floating-point type to a wider one SHALL be exact.
-Conversion to a narrow floating-point type SHALL round to nearest, ties to
-even.
+Conversion to a narrow floating-point type other than `FLOAT8E8M0` SHALL round
+to nearest, ties to even. The rounding of a conversion to `FLOAT8E8M0` is a
+property of the operator performing the conversion and is stated in its
+definition in <<onnx-part-2>>.
 
 Where the magnitude of a value exceeds the largest finite value the target type
 represents, the result is either that largest finite value with the sign of the
@@ -116,8 +118,11 @@ The rules above are stated as the upstream documentation states them, and two
 things are unsatisfactory about that. The first is the sentence immediately
 above: whether a conversion saturates is settled per operator rather than per
 type, by an attribute of `Cast` in the default domain, so the same pair of
-types converts differently in two places in one model. A type system should
-decide this, and the operator should not be able to vary it.
+types converts differently in two places in one model. The rounding of a
+conversion to `FLOAT8E8M0` is settled the same way, by the `round_mode`
+attribute of `Cast`, whose default rounds away from zero and none of whose
+modes rounds ties to even. A type system should decide this, and the operator
+should not be able to vary it.
 
 The second is that the rules are not stated once for all types in
 <<numerical>>, and the tolerance that <<onnx-part-3>> needs in order to pass or

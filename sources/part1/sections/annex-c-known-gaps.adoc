@@ -43,9 +43,10 @@ form a standard cannot adopt.
 | <<reduced-precision>> (conversion)
 | Whether a conversion to a narrow floating-point type saturates or yields NaN
   is settled per operator, by an attribute of `Cast`, rather than per type, so
-  one model can convert the same pair of types both ways. And the result of
-  converting an out-of-range value to a narrow integer type is unstated: the
-  source says the value is truncated without saying to what.
+  one model can convert the same pair of types both ways. The rounding of a
+  conversion to `FLOAT8E8M0` is settled per operator in the same way. And the
+  result of converting an out-of-range value to a narrow integer type is
+  unstated: the source says the value is truncated without saying to what.
 | Major
 
 | <<string-elements>>
@@ -60,11 +61,11 @@ form a standard cannot adopt.
 | Major
 
 | <<graph-semantics>> (control flow)
-| The evaluation semantics of `If`, `Loop` and `Scan` are unwritten here. The
-  structural rules are now in <<subgraph-scoping>>; upstream states the
-  semantics only in the operator definitions, which is to say in
-  <<onnx-part-2>>, so Clause 8 of this part and Clause 5 of that one have to be
-  reconciled.
+| The evaluation semantics of `If`, `Loop`, `Scan` and `SequenceMap` are
+  unwritten here. The structural rules are now in <<subgraph-scoping>>;
+  upstream states the semantics only in the operator definitions, which is to
+  say in <<onnx-part-2>>, so Clause 8 of this part and Clause 5 of that one
+  have to be reconciled.
 | Major
 
 | <<graph-semantics>> (determinism)
@@ -84,10 +85,13 @@ form a standard cannot adopt.
 | Major
 
 | <<versioning>>, <<onnx-part-2>>
-| Clause 14.5 requires a consumer to keep evaluating a deprecated operator, but
-  upstream stops documenting the inputs, outputs and type constraints of one
-  once deprecated. Four operators are in that state, so their signature cannot
-  be implemented from the documentation at all.
+| <<onnx-part-2>> carries the latest definition of each operator only, and
+  lists its earlier versions by number. For the four operators whose latest
+  entry is a deprecation, that entry has no signature, and the definitions a
+  model may still invoke, at the versions before the deprecation, are not in
+  <<onnx-part-2>> at all; upstream keeps them in `docs/Changelog.md`. The same
+  holds for every superseded definition, which <<compatibility>> requires a
+  consumer to keep evaluating.
 | Major
 
 | <<serialization>> (limits)
@@ -95,6 +99,14 @@ form a standard cannot adopt.
   in <<serialization>>, but the reference implementation applies a limit of 2
   gigabytes to a single message and this document neither fixes that nor
   leaves it explicitly to the implementation.
+| Minor
+
+| <<serialization>> (decoding)
+| The reference implementation accepts two encodings this document requires a
+  consumer to reject: an unrecognized field with wire type 3 or 4, and an
+  `int32` value outside the 32-bit range, which it truncates. Either the
+  requirements are relaxed to what Protocol Buffers libraries do, or the
+  divergence stands.
 | Minor
 
 | <<annex-schema>>
@@ -107,8 +119,9 @@ form a standard cannot adopt.
 | <<external-integrity>>
 | The digest an external reference may carry is SHA-1, which is not fit for
   data from an untrusted source, and it covers the file rather than the octets
-  a reference selects. Resolution itself is now specified in
-  <<external-reference>>.
+  a reference selects. The reference implementation does not verify it at all,
+  so <<external-integrity>> can only permit verification. Resolution itself is
+  now specified in <<external-reference>>.
 | Major
 
 | <<inference>>
@@ -130,6 +143,15 @@ form a standard cannot adopt.
 | The amendment process for this part, and its relationship to the release
   cadence of <<onnx-part-2>>, is unwritten. The status of experimental
   operators is now settled in <<maintenance>>.
+| Minor
+
+| <<operator-set-import>>
+| Upstream documents the default operator set as imported implicitly, while its
+  checker requires the import from IR version 3 on, as this document does; the
+  checker also accepts `ai.onnx` as a name of the default domain, which this
+  document does not mention. And the upstream rule that a consumer supports
+  every operator of an imported operator set or rejects the model sits uneasily
+  with the partial support <<conformance>> admits.
 | Minor
 
 | <<initializers>>

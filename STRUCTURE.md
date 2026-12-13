@@ -268,7 +268,9 @@ reports the coverage on every run:
     Test vectors        189 / 222
 ```
 
-The four operators short of a signature are the deprecated ones: upstream stops
-documenting inputs, outputs and type constraints once an operator is
-deprecated, while Clause 14.5 of Part 1 requires consumers to keep evaluating
-it. Annex C records that.
+The four operators short of a signature are the deprecated ones: upstream
+documents a deprecation as an entry without inputs, outputs, attributes or type
+constraints, because from that version on the operator is not available
+(Clause 14.5 of Part 1). The definitions a model may still invoke, at earlier
+versions, are in upstream's changelog and not yet in Part 2. Annex C records
+that.

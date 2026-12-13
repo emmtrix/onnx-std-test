@@ -138,6 +138,12 @@ records what an implementation achieves.
 
 === Deprecation and removal
 
-An operator MAY be marked deprecated in an operator set version. Deprecation
-SHALL NOT remove the operator, and a consumer SHALL continue to evaluate
-deprecated operators.
+An operator MAY be deprecated in an operator set version. From that version
+on, the operator is not available: a model importing that version of the
+operator's domain, or a later one, SHALL NOT invoke it, and a validating
+consumer SHALL report a node that does.
+
+Deprecation does not alter the earlier definitions of the operator. A model
+importing an earlier version invokes the definition in force at that version,
+and a consumer claiming that version continues to evaluate it; see
+<<compatibility>>.

@@ -7800,7 +7800,7 @@ Since version::
 11
 
 Status::
-Deprecated. Clause 14.5 of <<onnx-part-1>> applies: a deprecated operator is not removed, and a consumer continues to evaluate it.
+Deprecated at this version. Clause 14.5 of <<onnx-part-1>> applies: the operator is not available at this operator set version or a later one, and its earlier definitions remain in force at their own versions.
 
 Earlier versions::
 9
@@ -7812,7 +7812,7 @@ Outputs::
 Not stated by the source.
 
 Attributes::
-None.
+Not stated by the source.
 
 Type constraints::
 Not stated by the source.
@@ -9941,7 +9941,7 @@ Since version::
 10
 
 Status::
-Deprecated. Clause 14.5 of <<onnx-part-1>> applies: a deprecated operator is not removed, and a consumer continues to evaluate it.
+Deprecated at this version. Clause 14.5 of <<onnx-part-1>> applies: the operator is not available at this operator set version or a later one, and its earlier definitions remain in force at their own versions.
 
 Earlier versions::
 7, 9
@@ -9953,7 +9953,7 @@ Outputs::
 Not stated by the source.
 
 Attributes::
-None.
+Not stated by the source.
 
 Type constraints::
 Not stated by the source.

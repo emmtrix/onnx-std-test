@@ -357,8 +357,9 @@ def render_operator(op)
   out << ""
   if op[:deprecated]
     out << "Status::"
-    out << "Deprecated. Clause 14.5 of <<onnx-part-1>> applies: a deprecated " \
-           "operator is not removed, and a consumer continues to evaluate it."
+    out << "Deprecated at this version. Clause 14.5 of <<onnx-part-1>> applies: " \
+           "the operator is not available at this operator set version or a later " \
+           "one, and its earlier definitions remain in force at their own versions."
     out << ""
   end
   unless others.empty?
@@ -369,9 +370,11 @@ def render_operator(op)
 
   # "None." and "not documented" are different claims, and only one of them
   # may be asserted. Upstream omits the Attributes section when an operator has
-  # no attributes, so an absent section there means none. For inputs, outputs
-  # and type constraints it omits the section only for deprecated operators,
-  # where it means the signature is no longer documented at all.
+  # no attributes, so an absent section there means none, except for a
+  # deprecated operator, where upstream omits every section of the signature
+  # and an absent Attributes section says nothing. For inputs, outputs and type
+  # constraints it omits the section only for deprecated operators, where it
+  # means the signature is no longer documented at all.
   [["Inputs", "Inputs", :undocumented],
    ["Outputs", "Outputs", :undocumented],
    ["Attributes", "Attributes", :none],
@@ -381,7 +384,7 @@ def render_operator(op)
     entries = lines ? render_entries(parse_definition_list(lines)) : []
     out << if !entries.empty?
              entries.join(" +\n")
-           elsif lines || absent == :none
+           elsif lines || (absent == :none && !op[:deprecated])
              "None."
            else
              "Not stated by the source."
