@@ -51,10 +51,13 @@ element type it supports.
 [IMPORTANT]
 .Editorial note
 ====
-State the tolerance model. The reference implementation's test suite uses
-relative tolerance 1e-3 and absolute tolerance 1e-7 for float32, but this is a
-test-harness convention rather than a specified requirement, and it is not
-stated for float16, bfloat16 or the 8-bit and narrower float types. This clause
+State the tolerance model. The reference implementation's test suite compares
+with a relative tolerance of 1e-3 and an absolute tolerance of 1e-7 by
+default, whatever the element type; it widens the relative tolerance to
+stem:[2^(-6)] for `BFLOAT16` outputs, and an individual test case may set its
+own. These are test-harness conventions rather than specified requirements,
+and nothing relates them to the precision of `FLOAT16` or of the 8-bit and
+narrower floating-point types. This clause
 is the single largest gap between current practice and a testable standard, and
 it is the clause <<onnx-part-3>> depends on: a test vector without a stated
 tolerance cannot be passed or failed.
