@@ -15,7 +15,7 @@ Explanation goes in a `NOTE`, an `[example]`, or an annex marked
 **Requirements are testable.** A requirement that cannot be checked against an
 implementation is not a requirement. "SHALL be efficient" is not admissible;
 "SHALL complete within the tolerance of 4.4" is. If a requirement cannot yet be
-made testable, say so in an editorial note and record it in Annex B rather than
+made testable, say so in an editorial note and record it in Annex C of Part 1 rather than
 writing an untestable one.
 
 **No forward-looking text.** The document describes ONNX as it is. Proposals
@@ -42,7 +42,7 @@ comment renders to nothing and tells them nothing.
 Each note is also covered by a row in Annex C of Part 1. A clause with a note
 and no row is incomplete: the annex is the consolidated view the Steering
 Committee reads, across all three parts.
-Both the notes and Annex B are draft apparatus and come out before publication.
+Both the notes and Annex C are draft apparatus and come out before publication.
 
 Three placement constraints, each learned from a failed build:
 
@@ -211,7 +211,7 @@ version and is not a checkout-able ref.
 
 That rewrites the directory and regenerates `SOURCE.txt`, so the commit diff is
 the upstream change plus the new provenance header. Then update the version statements in
-`upstream/onnx/PROVENANCE.md` and re-read Annex B: a new release may have
+`upstream/onnx/PROVENANCE.md` and re-read Annex C of Part 1: a new release may have
 closed a gap recorded there, or opened one.
 
 ## Changing the publisher flavour

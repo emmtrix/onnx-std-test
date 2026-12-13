@@ -99,19 +99,17 @@ PDF is rendered through `sources/onnx.standard.xsl`, the ONNX house style. The
 `generic` flavour ships no XSL-FO stylesheet, so this one is derived from
 CalConnect's and de-branded; its header records the provenance and the exact
 changes. The first PDF build downloads the fonts named in `sources/onnx.yml`.
-Each part's `onnx-std-<N>.err.html` is Metanorma's diagnostic report — read it after
-every build.
 
 ## State of the draft
 
 The framework — scope, terms, conformance classes, versioning rules, the
 required form of an operator specification — is drafted. The technical clauses
 are deliberately partial. Every gap is flagged by an editorial note in the
-document itself, at the clause where it occurs, and summarised in **Annex B,
-"Known gaps and divergences"**. A reader of the published PDF sees which
+document itself, at the clause where it occurs, and summarised in **Annex C of
+Part 1, "Known gaps and divergences"**. A reader of the published PDF sees which
 clauses are unfinished without having to consult the source.
 
-Annex B is the interesting part of this repository. It records the places where
+Annex C is the interesting part of this repository. It records the places where
 ONNX as it exists today does not yet supply what a normative standard needs —
 unspecified numerical tolerances, an uncitable serialization format, two
 readings of the initializer rules, unstated determinism guarantees. These are
@@ -123,7 +121,7 @@ them can be resolved by the editor alone.
 `upstream/onnx/` holds a verbatim copy of the ONNX documentation and Protocol
 Buffers schema that this draft restates — release **v1.23.0**, commit
 `ee3ccbd`. It is vendored rather than linked so that the baseline is fixed and
-auditable: a reader checking a statement in Annex B needs the tree that
+auditable: a reader checking a statement in Annex C needs the tree that
 statement was written against, not whatever `main` holds today.
 
 See [`upstream/onnx/PROVENANCE.md`](upstream/onnx/PROVENANCE.md) for the exact
