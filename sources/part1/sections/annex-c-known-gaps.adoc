@@ -43,9 +43,10 @@ form a standard cannot adopt.
 | <<reduced-precision>> (conversion)
 | Whether a conversion to a narrow floating-point type saturates or yields NaN
   is settled per operator, by an attribute of `Cast`, rather than per type, so
-  one model can convert the same pair of types both ways. And the result of
-  converting an out-of-range value to a narrow integer type is unstated: the
-  source says the value is truncated without saying to what.
+  one model can convert the same pair of types both ways. The rounding of a
+  conversion to `FLOAT8E8M0` is settled per operator in the same way. And the
+  result of converting an out-of-range value to a narrow integer type is
+  unstated: the source says the value is truncated without saying to what.
 | Major
 
 | <<string-elements>>
