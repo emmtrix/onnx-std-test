@@ -137,6 +137,15 @@ form a standard cannot adopt.
   operators is now settled in <<maintenance>>.
 | Minor
 
+| <<operator-set-import>>
+| Upstream documents the default operator set as imported implicitly, while its
+  checker requires the import from IR version 3 on, as this document does; the
+  checker also accepts `ai.onnx` as a name of the default domain, which this
+  document does not mention. And the upstream rule that a consumer supports
+  every operator of an imported operator set or rejects the model sits uneasily
+  with the partial support <<conformance>> admits.
+| Minor
+
 | <<initializers>>
 | The relationship between an initializer and a graph input is now specified
   for models produced against IR version 4 and later. Whether this document

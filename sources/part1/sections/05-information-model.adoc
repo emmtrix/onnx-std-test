@@ -85,8 +85,13 @@ operator set are published.
 
 A model SHALL declare, for every <<domain,domain>> used by any node reachable from its
 top-level graph, the operator set version of that domain that the model
-requires. The default domain is denoted by the empty domain name and is
-imported implicitly.
+requires. The default domain is denoted by the empty domain name.
+
+NOTE: The upstream documentation states that every model imports the default
+operator set implicitly. The reference implementation's checker applies that
+only to a model of IR version 2 or earlier; from IR version 3 on it rejects a
+node in a domain the model does not import, the default domain included, as
+the preceding paragraph does. Annex C records the divergence.
 
 A domain other than the default domain SHALL be named, and SHOULD be named by a
 reverse domain name based on the identity of the organization responsible for
@@ -95,6 +100,18 @@ it.
 Every operator invoked by a node SHALL be declared by one of the operator sets
 the model imports. A <<consumer,consumer>> that does not implement every operator of
 every imported operator set SHALL reject the model; see <<conformance>>.
+
+[IMPORTANT]
+.Editorial note
+====
+The preceding paragraph restates the upstream rule that an implementation
+supports every operator of an imported operator set or rejects the model. Read
+with <<conformance>>, which lets an implementation support only part of an
+operator set, it obliges such an implementation to reject every model that
+imports that operator set, including one that invokes only operators it
+supports. Decide whether that is intended, or whether rejection applies only to
+a model that invokes an operator the consumer does not implement.
+====
 
 [[names-and-scoping]]
 === Names and scoping
