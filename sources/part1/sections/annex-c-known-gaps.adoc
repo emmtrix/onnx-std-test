@@ -85,10 +85,13 @@ form a standard cannot adopt.
 | Major
 
 | <<versioning>>, <<onnx-part-2>>
-| Clause 14.5 requires a consumer to keep evaluating a deprecated operator, but
-  upstream stops documenting the inputs, outputs and type constraints of one
-  once deprecated. Four operators are in that state, so their signature cannot
-  be implemented from the documentation at all.
+| <<onnx-part-2>> carries the latest definition of each operator only, and
+  lists its earlier versions by number. For the four operators whose latest
+  entry is a deprecation, that entry has no signature, and the definitions a
+  model may still invoke, at the versions before the deprecation, are not in
+  <<onnx-part-2>> at all; upstream keeps them in `docs/Changelog.md`. The same
+  holds for every superseded definition, which <<compatibility>> requires a
+  consumer to keep evaluating.
 | Major
 
 | <<serialization>> (limits)
