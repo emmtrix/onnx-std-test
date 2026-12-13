@@ -61,11 +61,11 @@ form a standard cannot adopt.
 | Major
 
 | <<graph-semantics>> (control flow)
-| The evaluation semantics of `If`, `Loop` and `Scan` are unwritten here. The
-  structural rules are now in <<subgraph-scoping>>; upstream states the
-  semantics only in the operator definitions, which is to say in
-  <<onnx-part-2>>, so Clause 8 of this part and Clause 5 of that one have to be
-  reconciled.
+| The evaluation semantics of `If`, `Loop`, `Scan` and `SequenceMap` are
+  unwritten here. The structural rules are now in <<subgraph-scoping>>;
+  upstream states the semantics only in the operator definitions, which is to
+  say in <<onnx-part-2>>, so Clause 8 of this part and Clause 5 of that one
+  have to be reconciled.
 | Major
 
 | <<graph-semantics>> (determinism)

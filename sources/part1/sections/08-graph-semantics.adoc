@@ -25,15 +25,16 @@ that the results remain within the tolerances of <<numerical>>.
 
 === Control flow
 
-The `If`, `Loop` and `Scan` operators evaluate subgraphs.
+The `If`, `Loop`, `Scan` and `SequenceMap` operators evaluate subgraphs.
 
 [IMPORTANT]
 .Editorial note
 ====
 Specify the evaluation semantics of each: the branch selection of `If`, the
-termination condition and loop-carried dependencies of `Loop`, and the scan
-axis handling of `Scan`. The structural constraints are in
-<<subgraph-scoping>>; this clause owes the semantics.
+termination condition and loop-carried dependencies of `Loop`, the scan axis
+handling of `Scan`, and the per-element evaluation of `SequenceMap`. The
+structural constraints are in <<subgraph-scoping>>; this clause owes the
+semantics.
 ====
 
 [[functions]]

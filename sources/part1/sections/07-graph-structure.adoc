@@ -123,7 +123,8 @@ be unique within the graph.
 === Subgraphs and scoping
 
 Subgraphs appear as attribute values, and are evaluated by the operators that
-carry them; in the default domain these are `If`, `Loop` and `Scan`.
+carry them; in the default domain these are `If`, `Loop`, `Scan` and
+`SequenceMap`.
 
 The names a subgraph may use from an enclosing graph, and the prohibition on
 shadowing, are stated in <<subgraph-visibility>>. The names of a subgraph's own
@@ -139,7 +140,8 @@ nodes.
 This clause now states the structural rules completely. What remains unwritten
 is the evaluation semantics of the operators that carry subgraphs: the branch
 selection of `If`, the termination condition and loop-carried dependencies of
-`Loop`, and the scan axis handling of `Scan`. Those belong to
+`Loop`, the scan axis handling of `Scan`, and the per-element evaluation of
+`SequenceMap`. Those belong to
 <<graph-semantics>>, and the upstream documentation states them only in the
 operator definitions, which is to say in <<onnx-part-2>>.
 ====
