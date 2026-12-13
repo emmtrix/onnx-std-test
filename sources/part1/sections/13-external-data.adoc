@@ -21,7 +21,8 @@ One external file MAY hold the contents of more than one tensor.
 
 An external reference is a set of key-value pairs. <<tbl-external-data>> states
 the keys this document defines and the obligation on each. A consumer SHALL
-reject a reference carrying a key not listed.
+ignore a key not listed, and MAY report it as a warning under
+<<validation-clause>>.
 
 [[tbl-external-data]]
 .Keys of an external data reference
@@ -61,8 +62,10 @@ shorter than `offset` plus `length` requires, SHALL report the failure under
 
 NOTE: A consumer may record the directory from which it loaded the model
 alongside the reference, so that resolution does not depend on the working
-directory at the time of evaluation. That record is not part of the model, and
-a producer does not write it.
+directory at the time of evaluation. The reference implementation records it
+under the key `basepath`, and can also write that key into a model it saves.
+The key is not listed above, so a consumer ignores it and resolves the
+reference against the directory holding the model file.
 
 A producer SHOULD align `offset` to a multiple of the page size of the target
 platform, so that a consumer can map the file into memory rather than copying
@@ -74,18 +77,21 @@ it.
 A reference MAY carry a `checksum`, being the SHA-1 digest of the file named by
 its `location`.
 
-Where a checksum is present, a consumer SHALL verify it before using the
-contents, and SHALL reject the model where it does not match.
+Where a checksum is present, a consumer MAY verify it before using the
+contents. A consumer that verifies it SHALL reject the model where it does not
+match.
 
 [IMPORTANT]
 .Editorial note
 ====
-Two questions remain. SHA-1 is the digest the upstream format specifies, and it
-is no longer fit for the integrity of data from an untrusted source; this
-document should permit a stronger digest and state how the choice is encoded.
-And the checksum covers the whole file rather than the octets the reference
-selects, so it does not bind a tensor to its contents where one file holds
-several tensors. Until both are settled, external contents can change the
-meaning of a model that is otherwise byte-identical, which is the gap Annex C
-records.
+Three questions remain. The reference implementation stores the checksum but
+never verifies it, so this subclause permits verification rather than requiring
+it; whether to require it is for the working group to decide. SHA-1 is the
+digest the upstream format specifies, and it is no longer fit for the integrity
+of data from an untrusted source; this document should permit a stronger digest
+and state how the choice is encoded. And the checksum covers the whole file
+rather than the octets the reference selects, so it does not bind a tensor to
+its contents where one file holds several tensors. Until these are settled,
+external contents can change the meaning of a model that is otherwise
+byte-identical, which is the gap Annex C records.
 ====

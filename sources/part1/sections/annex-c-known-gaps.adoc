@@ -108,8 +108,9 @@ form a standard cannot adopt.
 | <<external-integrity>>
 | The digest an external reference may carry is SHA-1, which is not fit for
   data from an untrusted source, and it covers the file rather than the octets
-  a reference selects. Resolution itself is now specified in
-  <<external-reference>>.
+  a reference selects. The reference implementation does not verify it at all,
+  so <<external-integrity>> can only permit verification. Resolution itself is
+  now specified in <<external-reference>>.
 | Major
 
 | <<inference>>
